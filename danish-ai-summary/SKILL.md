@@ -213,6 +213,8 @@ Scan wide and shallow first, then go deeper where it pays off. Keep a budget: ro
 
 Create `DANISH_AI_SUMMARY.md`, `CURRENT_STATE.md`, `ARCHITECTURE.md`, `CONVENTIONS.md`, `DECISIONS.md` and `CHANGELOG.md` from the Step 3 templates. Create `modules/` notes lazily, as you actually work in an area, not upfront. Skip any section you have nothing real to say about instead of filling it with placeholders.
 
+If the project is a Git repo (and the user hasn't asked to commit the notes), add `DANISH_AI_SUMMARY.md` and `danish_ai_summary/` to `.gitignore` so the generated notes stay untracked. Create `.gitignore` if it doesn't exist, and check existing entries first so you don't add duplicates.
+
 Then **ask the user to skim the draft** before treating it as ground truth. Auto-generated notes often restate the obvious or guess wrong, and a quick human look catches that.
 
 ## Step 3 — Templates
@@ -392,7 +394,13 @@ Report briefly what you fixed and what you couldn't verify.
 - **Monorepo:** put a scoped `DANISH_AI_SUMMARY.md` + `danish_ai_summary/` in each package. The root entry file is a short index plus cross-package facts (shared tooling, release process). Read the root one plus the one for the package you're touching.
 - **Existing `AGENTS.md` / `CLAUDE.md` / `.cursorrules`:** don't keep two sources of truth. Either migrate the useful parts into this structure and leave a one-line pointer ("See DANISH_AI_SUMMARY.md"), or ask the user which should be canonical.
 - **Multiple tasks in one chat:** `CURRENT_STATE.md` tracks the active task. When switching tasks, finish the changelog entry for the old one first.
-- **Git:** these files are useful to commit (they travel with the repo and across machines). Mention this to the user once and respect their choice — if they prefer `.gitignore`, add the entries. Never put secrets in them either way.
+- **Git (`.gitignore` by default):** in a Git repo, add the generated files to the repo's `.gitignore` unless the user explicitly asks to commit/track them:
+  ```gitignore
+  # Danish AI Summary
+  DANISH_AI_SUMMARY.md
+  danish_ai_summary/
+  ```
+  Leave the patterns unanchored (no leading `/`) so monorepo package notes are ignored too. Create `.gitignore` if missing, avoid duplicate entries, and if any of these files were already committed before, warn the user instead of untracking them silently. Never put secrets in the notes either way.
 - **No write access:** read the notes, finish the task, then give the user the proposed note updates in the reply instead of failing silently.
 - **Tiny or throwaway repo:** say the full structure isn't worth it and offer just the entry file with `CURRENT_STATE` inline.
 - **User declines the notes:** respect it, don't create them, and don't ask again this session.
