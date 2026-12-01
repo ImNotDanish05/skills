@@ -19,9 +19,23 @@ AI client --stdio--> scripts/roblox_studio_mcp.sh --(Kombucha Wine)--> StudioMCP
 
 Look in your tool list for `list_roblox_studios` (it may carry a prefix such as `Roblox_Studio`). If it exists, skip to step 4. Do not register a second Studio MCP server next to an existing one: the tools appear twice and calls go to whichever loads first.
 
-### 2. Resolve and validate paths
+### 2. Make sure the bundled files exist, then resolve and validate paths
 
-Never assume paths. Version folders and the Kombucha build name change when Vinegar updates, and Flatpak and native installs live in different places. Run:
+**First, confirm the bundled scripts are present** in `<skill-dir>/scripts/`: `resolve_paths.sh` and `roblox_studio_mcp.sh` (plus `studio_client.py` if you need the fallback client). SKILL.md alone is not enough, because the steps below run those scripts. If they are missing, for example because only SKILL.md was copied, stop and tell the user to install the full skill:
+
+- Download: `https://github.com/ImNotDanish05/skills/raw/main/roblox-studio-mcp-vinegar/roblox-studio-mcp-vinegar.zip` (the repo page is `https://github.com/ImNotDanish05/skills/tree/main/roblox-studio-mcp-vinegar`; on a GitHub `blob` page, use "Download raw file")
+- Unzip it into the folder that contains this skill's directory (the parent of `<skill-dir>`), so the result is `<parent>/roblox-studio-mcp-vinegar/SKILL.md` with `scripts/` next to it:
+
+```bash
+curl -L -o /tmp/roblox-studio-mcp-vinegar.zip "https://github.com/ImNotDanish05/skills/raw/main/roblox-studio-mcp-vinegar/roblox-studio-mcp-vinegar.zip"
+unzip -o /tmp/roblox-studio-mcp-vinegar.zip -d "<parent-of-skill-dir>"
+```
+
+Give the user these commands to run, or ask before running them yourself. The scripts execute on the user's machine, so let them download and look at them first; do not run anything from the zip until they say it is installed. Do not recreate the scripts from memory: the bundled ones are tested, and a rewrite can reintroduce mistakes (wrong working directory, wrong prefix, noise on stdout).
+
+Once the files are there, continue. This check is only needed for steps that use the scripts; if the server is already connected (step 1), you do not need it.
+
+Then resolve the paths. Never assume paths. Version folders and the Kombucha build name change when Vinegar updates, and Flatpak and native installs live in different places. Run:
 
 ```bash
 bash <skill-dir>/scripts/resolve_paths.sh --report
