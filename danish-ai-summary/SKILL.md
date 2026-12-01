@@ -190,7 +190,7 @@ The old file already holds detailed knowledge, often long and carefully written.
    - Light edits only: fix headings, remove exact duplicates, add pointers. **Don't shorten, merge, or reword facts.** If something doesn't fit anywhere, put it in `CONVENTIONS.md` under "Other notes" rather than dropping it.
 3. **Check nothing was lost before deleting.** Go through the original section by section (and every command, path, warning, and decision in it) and confirm each one now appears in the new files. Fix any gaps.
 4. **Sanity-check, don't scan.** Confirm that listed folders exist and commands appear in the manifest. If something looks wrong or outdated, don't delete or rewrite it. Keep it and mark it "(possibly outdated: reason)", then tell the user.
-5. **Only after step 3 passes, delete `DANISH_AI_AGENT.md`** so there is a single source of truth.
+5. **Only after step 3 passes, delete `DANISH_AI_AGENT.md`** so there is a single source of truth. If the project is a Git repo (and the user hasn't asked to commit the notes), ensure `DANISH_AI_SUMMARY.md` and `danish_ai_summary/` are added to `.gitignore`.
 6. **Report to the user:** a short map of where each section went, confirmation that nothing was dropped, and a list of anything you marked as possibly outdated. Ask them to skim the entry file.
 
 Gaps the old file never covered (architecture, module notes) get filled in later, as you work in those areas. No First Scan is needed.
